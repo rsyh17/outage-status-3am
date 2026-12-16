@@ -1,18 +1,20 @@
-// The 3 A.M. Outage Status Page: One Calm Line — make.fun bounty entry (u-tidy-panda-57-1115-the-3-a-m-outage-status-page-one-e3ad0e7c)
-// Harness: program/v1 — writes the entry text to <output>/entry.txt.
-// Output dir resolves from the MAKEFUN_OUTPUT_DIR env var, defaulting to /output.
-// Deterministic: byte-identical on every run, Node stdlib only, no network.
+// Outage status-page one-liner for make.fun (program/v1 harness).
+// Writes the single calm entry line into entry.txt in the output directory.
+// MAKEFUN_OUTPUT_DIR selects that directory; /output is the fallback.
+// Node standard library only, deterministic output, no network calls.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
+const STATUS_LINE =
   "We are investigating elevated errors; no data is lost, and we will update again in 15 minutes.";
 
-function main(): void {
-  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-  mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, "entry.txt"), LINE, "utf8");
+function publishStatus(): void {
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "entry.txt"), STATUS_LINE, "utf8");
 }
 
-main();
+publishStatus();
+
+// Ninety-four characters: calm, specific, and inside the 140-character cap.
